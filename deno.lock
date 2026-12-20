@@ -5,6 +5,7 @@
     "jsr:@core/unknownutil@4": "4.3.0",
     "jsr:@core/unknownutil@^4.3.0": "4.3.0",
     "jsr:@cosense/std@0.29": "0.29.2",
+    "jsr:@cosense/std@0.33": "0.33.0",
     "jsr:@cosense/std@0.33.0": "0.33.0",
     "jsr:@cosense/types@0.10": "0.10.3",
     "jsr:@cosense/types@0.12": "0.12.0",
@@ -30,14 +31,18 @@
     "jsr:@std/streams@^1.1.0": "1.2.0",
     "jsr:@std/testing@1": "1.0.8",
     "jsr:@takker/cosense-storage@0.3": "0.3.1",
+    "jsr:@takker/cosense-storage@0.3.5": "0.3.5",
     "jsr:@takker/debug-js@0.1": "0.1.2",
     "jsr:@takker/md5@0.1": "0.1.0",
+    "npm:@logtape/logtape@~0.8.2": "0.8.2",
     "npm:date-fns@4": "4.1.0",
     "npm:esbuild@0.11": "0.11.23",
     "npm:gas-entry-generator@~2.5.1": "2.5.1",
-    "npm:idb@8": "8.0.0",
+    "npm:idb@8": "8.0.4",
+    "npm:idb@^8.0.3": "8.0.4",
     "npm:option-t@50": "50.0.2",
     "npm:option-t@^50.0.1": "50.0.2",
+    "npm:option-t@^50.0.2": "50.0.2",
     "npm:option-t@^56.1.2": "56.1.2",
     "npm:preact@10": "10.25.2",
     "npm:socket.io-client@^4.7.5": "4.8.4",
@@ -164,8 +169,19 @@
         "jsr:@cosense/types@0.10",
         "jsr:@takker/debug-js",
         "npm:date-fns",
-        "npm:idb",
+        "npm:idb@8",
         "npm:option-t@^50.0.1"
+      ]
+    },
+    "@takker/cosense-storage@0.3.5": {
+      "integrity": "e3c5f4f7b79c4d2caed9629df9d3e5d22aae9cfa9bb1e560746ab6590fba0f50",
+      "dependencies": [
+        "jsr:@cosense/std@0.33",
+        "jsr:@cosense/types@0.12",
+        "npm:@logtape/logtape",
+        "npm:date-fns",
+        "npm:idb@^8.0.3",
+        "npm:option-t@^50.0.2"
       ]
     },
     "@takker/debug-js@0.1.2": {
@@ -176,6 +192,9 @@
     }
   },
   "npm": {
+    "@logtape/logtape@0.8.2": {
+      "integrity": "sha512-KikaMHi64p0BHYrYOE2Lom4dOE3R8PGT+21QJ5Ql/SWy0CNOp69dkAlG9RXzENQ6PAMWtiU+4kelJYNvfUvHOQ=="
+    },
     "@socket.io/component-emitter@3.1.2": {
       "integrity": "sha512-9BCxFwvbGg/RsZK9tjXd8s4UcwR0MWeFQ1XEKIQVVvAGJyINdrqKMcTRyLoK8Rse1GjzLV9cwjWV1olXRWEXVA=="
     },
@@ -253,8 +272,8 @@
         "estraverse"
       ]
     },
-    "idb@8.0.0": {
-      "integrity": "sha512-l//qvlAKGmQO31Qn7xdzagVPPaHTxXx199MhrAFuVBTPqydcPYBWjkrbv4Y0ktB+GmWOiwHl237UUOrLmQxLvw=="
+    "idb@8.0.4": {
+      "integrity": "sha512-jd0ITCrN+Zah4J7R/Z2jnR3W7A4BXDAjmo62MwWuSjxCiueUAf7X5rbodEdidWzeknwXHmLpdZkoiiCppNi30Q=="
     },
     "levn@0.3.0": {
       "integrity": "sha512-0OO4y2iOHix2W6ujICbKIaEQXvFQHue65vUG3pb5EUomzPI90z9hsA1VsO/dbIIpC53J8gxM9Q4Oho0jrCM/yA==",
