@@ -1,6 +1,7 @@
 import { format as formatPage } from "../diary.ts";
 import { useStatusBar } from "../deps/scrapbox-std-dom.ts";
 import { patch } from "../deps/scrapbox-websocket.ts";
+import { isErr, unwrapErr } from "../deps/option-t.ts";
 
 /** タスクページをformatする
  *
@@ -18,11 +19,15 @@ export const format = async (
     remove = dispose;
     render({ type: "spinner" }, { type: "text", text: "formatting..." });
   }, 500);
-  await patch(
-    project,
-    title,
-    (lines) => formatPage(lines.map((line) => line.text)),
-  );
-  clearTimeout(timer);
-  remove();
+  try {
+    const result = await patch(
+      project,
+      title,
+      (lines) => formatPage(lines.map((line) => line.text)),
+    );
+    if (isErr(result)) throw unwrapErr(result);
+  } finally {
+    clearTimeout(timer);
+    remove();
+  }
 };

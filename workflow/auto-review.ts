@@ -83,18 +83,26 @@ export const main = async (
       const result = await connect();
       if (isErr(result)) throw unwrapErr(result);
       socket = unwrapOk(result);
+      let createdCount = 0;
       for (
         const lines of [
           ...dates.map((date) => template(date, dailyTemplateText)),
           ...weeklyDates.map((date) => template(date, weeklyTemplateText)),
         ]
       ) {
-        await patch(
+        let created = false;
+        const written = await patch(
           project,
           lines[0],
-          (_, metadata) => metadata.persistent ? undefined : lines,
+          (_, metadata) => {
+            if (metadata.persistent) return;
+            created = true;
+            return lines;
+          },
           socket ? { socket } : {},
         );
+        if (isErr(written)) throw unwrapErr(written);
+        if (created) createdCount++;
         counter--;
         render(
           { type: "spinner" },
@@ -105,7 +113,7 @@ export const main = async (
         { type: "check-circle" },
         {
           type: "text",
-          text: `created ${dates.length + weeklyDates.length} review pages.`,
+          text: `created ${createdCount} review pages.`,
         },
       );
       start = now;

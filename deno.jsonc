@@ -9,7 +9,8 @@
       "dom",
       "dom.iterable",
       "deno.ns"
-    ]
+    ],
+    "skipLibCheck": true
   },
   "exclude": [
     "googleCalendar"

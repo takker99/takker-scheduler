@@ -24,8 +24,14 @@ export const transport = async (
 ): Promise<void> => {
   const result = await getPage(project, title);
   if (isErr(result)) throw unwrapErr(result);
+  const page = unwrapOk(result);
+  if (!page.persistent) {
+    const error = new Error("Page not found");
+    error.name = "NotFoundError";
+    throw error;
+  }
   const date = toDate(title);
-  const { lines } = unwrapOk(result);
+  const { lines } = page;
 
   // 日付ページの場合は、その日付と一致しないタスクを転送する
   // 日付ベージでなければ、全てのタスクを転送する
@@ -75,7 +81,7 @@ export const transport = async (
       type: "text",
       text: `Copied. removing ${tasks.length} original tasks...`,
     });
-    await patch(project, title, (lines) => {
+    const removed = await patch(project, title, (lines) => {
       const newLines = [] as string[];
       for (const line of parseLines(lines)) {
         if (isString(line)) {
@@ -88,6 +94,7 @@ export const transport = async (
       }
       return newLines;
     }, { socket });
+    if (isErr(removed)) throw unwrapErr(removed);
 
     render({ type: "check-circle" }, { type: "text", text: "Moved" });
   } finally {

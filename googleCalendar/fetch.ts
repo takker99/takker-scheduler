@@ -25,7 +25,9 @@ export function getPages(
 ): PageResult[] {
   const responses = fetchAll(
     pages.map(({ project, title }) => ({
-      url: `https://scrapbox.io/api/pages/${project}/${encodeTitleURI(title)}`,
+      url: `https://scrapbox.io/api/pages/v2/${project}/${
+        encodeTitleURI(title)
+      }`,
       headers: { Cookie: `connect.sid=${init.sid}` },
       muteHttpExceptions: true,
     })),
@@ -35,12 +37,17 @@ export function getPages(
   return responses.flatMap((response, i) => {
     const ok = response.getResponseCode() === 200;
     if (!ok) return [];
-    const lines = JSON.parse(response.getContentText()).lines as Line[];
+    const page = JSON.parse(response.getContentText()) as {
+      persistent?: boolean;
+      lines?: Line[];
+    };
+    // 未作成のタイトルは200でもpersistent: falseのテンプレートを返すことがある
+    if (page.persistent !== true || !Array.isArray(page.lines)) return [];
 
     return [{
       project: pages[i].project,
       title: pages[i].title,
-      lines,
+      lines: page.lines,
     }];
   });
 }
