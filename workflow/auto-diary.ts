@@ -110,6 +110,7 @@ export const main = async (
       if (isErr(result)) throw unwrapErr(result);
       socket = unwrapOk(result);
       let counter = 0;
+      let createdCount = 0;
       render(
         { type: "spinner" },
         { type: "text", text: `create 0/${dates.length} diary pages...` },
@@ -120,13 +121,15 @@ export const main = async (
           [];
         const dateTag = `#${lightFormat(date, "yyyy-MM-dd")}`;
         const datetimeTag = `#${lightFormat(date, "yyyy-MM-dd HH:mm:ss")}`;
+        let created = false;
 
-        await patch(
+        const written = await patch(
           project,
           title,
           (oldLines, { persistent }) => {
             // 新規作成のみ
             if (persistent) return;
+            created = true;
             const newLines = [...oldLines.map((line) => line.text), ...lines];
             if (newLines.some((line) => line.includes(dateTag))) {
               return format(newLines);
@@ -135,6 +138,8 @@ export const main = async (
           },
           { socket },
         );
+        if (isErr(written)) throw unwrapErr(written);
+        if (created) createdCount++;
 
         counter++;
         render(
@@ -148,7 +153,7 @@ export const main = async (
 
       render(
         { type: "check-circle" },
-        { type: "text", text: `created ${dates.length} diary pages.` },
+        { type: "text", text: `created ${createdCount} diary pages.` },
       );
       start = now;
     } catch (e: unknown) {

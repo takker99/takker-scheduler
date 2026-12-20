@@ -3,4 +3,4 @@ export {
   disconnect,
   patch,
   type ScrapboxSocket,
-} from "jsr:@cosense/std@0.29/browser/websocket";
+} from "jsr:@cosense/std@0.33.0/browser/websocket";

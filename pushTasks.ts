@@ -3,6 +3,7 @@ import { format, toTitle } from "./diary.ts";
 import { oneByOne, OneByOneResult } from "./utils.ts";
 import { isSameDay } from "./deps/date-fns.ts";
 import { patch, ScrapboxSocket } from "./deps/scrapbox-websocket.ts";
+import { isErr, unwrapErr } from "./deps/option-t.ts";
 
 export interface PushTasksOptions {
   /** 書き込みに使うSocket */
@@ -43,11 +44,17 @@ export async function* pushTasks(
     // 非同期に書き込む
 
     promises.push((async () => {
-      await patch(project, toTitle(date), (lines) =>
-        format([
-          ...lines.map((line) => line.text),
+      const title = toTitle(date);
+      const result = await patch(project, title, (lines) => {
+        const oldLines = lines.length > 0
+          ? lines.map((line) => line.text)
+          : [title];
+        return format([
+          ...oldLines,
           ...tasks_.flatMap((task) => [toString(task), ...task.lines ?? []]),
-        ]), init);
+        ]);
+      }, init);
+      if (isErr(result)) throw unwrapErr(result);
       return { date, size: tasks_.length };
     })());
   }
